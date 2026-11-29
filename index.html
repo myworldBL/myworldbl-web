@@ -1,253 +1,541 @@
+
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My World BL y +</title><style>
-*{box-sizing:border-box}body{margin:0;background:#14101e;color:white;font-family:Arial,sans-serif}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:20px 5%;background:#1c1627}.brand{display:flex;align-items:center;gap:12px;color:#f3a0bc;font-size:22px;font-weight:bold}nav{display:flex;gap:24px}nav a{color:white;text-decoration:none}nav a:hover{color:#f3a0bc}button{background:#9463d5;color:white;border:0;padding:13px 22px;border-radius:8px;cursor:pointer;font-size:15px}button:hover{background:#ab80e5}button:disabled{opacity:.5;cursor:default}.hero{padding:90px 6%;background:linear-gradient(120deg,#14101e,#35244e,#60416e);background-size:cover;background-position:center}.hero h1{font-size:clamp(32px,5vw,58px);max-width:700px;margin:15px 0}.hero p{color:#dfcde9;max-width:620px;line-height:1.6}.tag{color:#f3a0bc;letter-spacing:3px}section{padding:30px 6%}h2{color:#f3a0bc}input,select{background:#292135;color:white;border:1px solid #604b76;border-radius:8px;padding:14px;font-size:15px;margin:5px 0}input{width:min(100%,450px)}.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,220px));gap:20px;margin-top:20px}.serie{background:#251d32;padding:14px;border-radius:12px}.portada{aspect-ratio:2/3;background:linear-gradient(145deg,#634578,#21182c);border-radius:8px;display:grid;place-items:center;text-align:center;padding:12px;background-size:cover;background-position:center}.serie button{width:100%}footer{padding:30px;text-align:center;background:#1c1627;color:#bcaacb}dialog{background:#251d32;color:white;border:1px solid #9463d5;border-radius:15px;width:min(850px,94%);max-height:90vh;padding:24px}dialog::backdrop{background:#000b}.episodios{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:20px 0}video{width:100%;max-height:55vh;background:black}.muted{color:#bcaacb}.close{float:right}.hero button{margin-right:8px;margin-bottom:8px}@media(max-width:600px){header{justify-content:center}.hero{padding:50px 6%}.catalogo{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body>
-<header><div class="brand"><svg width="65" viewBox="0 0 120 95"><defs><clipPath id="heart"><path d="M60 60 C22 36 50 21 60 39 C70 21 98 36 60 60Z"/></clipPath></defs><circle cx="60" cy="45" r="29" fill="#9463d5"/><ellipse cx="60" cy="45" rx="52" ry="14" transform="rotate(-30 60 45)" stroke="#f3a0bc" stroke-width="3" fill="none"/><g clip-path="url(#heart)"><rect x="30" y="29" width="60" height="5.5" fill="#E40303"/><rect x="30" y="34.4" width="60" height="5.5" fill="#FF8C00"/><rect x="30" y="39.8" width="60" height="5.5" fill="#FFED00"/><rect x="30" y="45.2" width="60" height="5.5" fill="#008026"/><rect x="30" y="50.6" width="60" height="5.5" fill="#004DFF"/><rect x="30" y="56" width="60" height="6" fill="#750787"/></g><path d="M101 8 L103 15 L110 17 L103 19 L101 26 L99 19 L92 17 L99 15Z" fill="white"/></svg><span>MY WORLD<br>BL Y +</span></div><nav><a href="#inicio">Inicio</a><a href="#series">Series</a><a href="#estrenos">Estrenos</a></nav><button onclick="cuenta.showModal()">Iniciar sesión</button></header>
-<div class="hero" id="inicio"><span class="tag">TU UNIVERSO BL · SERIE DESTACADA</span><h1>Be Loved in House: I Do</h1><p>Taiwán · 2021 · Romance · 13 episodios incluyendo especial</p><p>Una nueva regla en el trabajo prohíbe las relaciones amorosas, pero la convivencia entre dos compañeros empieza a cambiarlo todo.</p><button onclick="abrirSerie(series[0])">Ver serie</button><button onclick="location.hash='series'">Explorar series</button></div>
-<section id="series"><h2>Explorá nuestras series</h2><input id="buscar" placeholder="Buscar una serie..." aria-label="Buscar serie"><select id="pais" aria-label="País"><option value="">Todos los países</option><option>Tailandia</option><option>Corea del Sur</option><option>Japón</option><option>Taiwán</option><option>China</option><option>Filipinas</option></select><div id="catalogo" class="catalogo"></div><p id="mensaje"></p></section>
-<section id="estrenos"><h2>Últimos estrenos</h2><p>Muy pronto, nuevas historias para disfrutar.</p></section>
-<dialog id="cuenta"><h2>Tu cuenta gratuita</h2><p>El registro de usuarios estará disponible próximamente.</p><button onclick="cuenta.close()">Cerrar</button></dialog>
-<dialog id="ficha"><button class="close" onclick="ficha.close()">Cerrar</button><h2 id="titulo"></h2><p id="detalle"></p><p id="descripcion"></p><video id="reproductor" controls playsinline preload="none" hidden></video><p id="estado" class="muted" aria-live="polite"></p><h3>Capítulos</h3><div id="episodios" class="episodios"></div></dialog>
-<footer><strong>MY WORLD BL Y +</strong><p>El amor no tiene fronteras. Tu universo de historias BL.</p><p>© 2026 My World BL y +</p></footer>
-<script>
-// Agregar únicamente imágenes y videos con autorización para publicarlos.
-const series=[{nombre:'Be Loved in House: I Do',pais:'Taiwán',anio:2021,descripcion:'Una nueva regla en el trabajo prohíbe las relaciones amorosas, pero la convivencia entre dos compañeros empieza a cambiarlo todo.',portada:'',episodios:Array.from({length:13},(_,i)=>({nombre:i===12?'Especial':'Capítulo '+(i+1),url:'',subtitulos:''}))}];
-const $=id=>document.getElementById(id);const video=$('reproductor');
-function mostrarSeries(){const texto=$('buscar').value.toLowerCase().trim(),pais=$('pais').value;const resultados=series.filter(s=>s.nombre.toLowerCase().includes(texto)&&(!pais||s.pais===pais));$('catalogo').replaceChildren();for(const s of resultados){const tarjeta=document.createElement('article');tarjeta.className='serie';const portada=document.createElement('div');portada.className='portada';portada.textContent=s.nombre;if(s.portada){portada.style.backgroundImage='url('+JSON.stringify(s.portada)+')';portada.textContent='';portada.setAttribute('role','img');portada.setAttribute('aria-label',s.nombre)}const titulo=document.createElement('h3');titulo.textContent=s.nombre;const detalle=document.createElement('p');detalle.textContent=s.pais+' · '+s.anio;const boton=document.createElement('button');boton.textContent='Ver serie';boton.onclick=()=>abrirSerie(s);tarjeta.append(portada,titulo,detalle,boton);$('catalogo').append(tarjeta)}$('mensaje').textContent=resultados.length?'':'No se encontraron series.'}
-function limpiarVideo(){video.pause();video.removeAttribute('src');video.replaceChildren();video.load();video.hidden=true}
-function abrirSerie(s){limpiarVideo();$('titulo').textContent=s.nombre;$('detalle').textContent=s.pais+' · '+s.anio;$('descripcion').textContent=s.descripcion;$('estado').textContent='Seleccioná un capítulo. Los videos todavía no están disponibles.';$('episodios').replaceChildren();for(const e of s.episodios){const b=document.createElement('button');b.textContent=e.nombre;b.onclick=()=>{limpiarVideo();if(!e.url){$('estado').textContent=e.nombre+' · Próximamente disponible.';return}video.src=e.url;if(e.subtitulos){const t=document.createElement('track');t.kind='subtitles';t.label='Español';t.srclang='es';t.src=e.subtitulos;t.default=true;video.append(t)}video.hidden=false;$('estado').textContent=e.nombre;video.load()};$('episodios').append(b)}$('ficha').showModal()}
-$('ficha').addEventListener('close',limpiarVideo);video.addEventListener('error',()=>{$('estado').textContent='No se pudo cargar el video.'});$('buscar').addEventListener('input',mostrarSeries);$('pais').addEventListener('change',mostrarSeries);mostrarSeries();
-series[0].portada = 'be-loved.jpg';
-mostrarSeries();
-  document.querySelector('.hero').style.backgroundImage =
-'linear-gradient(90deg, #14101e 0%, rgba(20,16,30,0.95) 30%, rgba(20,16,30,0.15) 100%), url("be-loved.jpg")';
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My World BL y +</title>
 
-document.querySelector('.hero').style.backgroundPosition = 'center right';
-document.querySelector('.hero').style.minHeight = '450px';
-  series[0].episodios[0].url = 'https://drive.google.com/file/d/13rBP49_bKlmqTOLwHJY2_dc8q1X_z3vT/preview';
-  series[0].episodios[1].url = 'https://drive.google.com/file/d/1kJNOyl0TVtqS_5asKZyWaPOZrfDr1r1t/preview';
-series[0].episodios[2].url = 'https://drive.google.com/file/d/1vN0bS8UtOmZqPAnQ3HGqbWkxvBI3--ax/preview';
-series[0].episodios[3].url = 'https://drive.google.com/file/d/1F37K5AlfN28ZIzNVX0iAwuL7i37ENr-C/preview';
-series[0].episodios[4].url = 'https://drive.google.com/file/d/1wAATt5WP0kMkcpzUCKIPRegIwk0D329w/preview';
-  series[0].episodios[5].url = 'https://drive.google.com/file/d/1mOFIUti7ix-rb4gT62MPSCr2ttBcrECh/preview';
-series[0].episodios[6].url = 'https://drive.google.com/file/d/1Y3IyJRoXRb0PJ_gAOag6ptYUEK6V07fI/preview';
-series[0].episodios[7].url = 'https://drive.google.com/file/d/1qq3XN8f-QJlRCA-_272Vf9u8DZnbHBms/preview';
-series[0].episodios[8].url = 'https://drive.google.com/file/d/1OE-5t7upMcrDGF9n8cid5Z-VED8oZRt5/preview';
-series[0].episodios[9].url = 'https://drive.google.com/file/d/1yZzhFX7TRlndI0MR3rTk2sk8EuePizQW/preview';
-series[0].episodios[10].url = 'https://drive.google.com/file/d/1TCOKlNDPN_Otsmay65-br5ZlIReodqG7/preview';
-series[0].episodios[11].url = 'https://drive.google.com/file/d/1p65_wWltNuMIap2hcUFvWgHNy3f9a1X1/preview';
-series[0].episodios[12].url = 'https://drive.google.com/file/d/1XB0WXgWhBcvxu0iMaDSwR9m6QtRKIcbs/preview';
-  const marco = document.createElement('iframe');
-marco.style.width = '100%';
-marco.style.aspectRatio = '16/9';
-marco.style.border = '0';
-marco.allowFullscreen = true;
-marco.hidden = true;
-video.after(marco);
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#100d17;color:white;font-family:Arial,sans-serif}
 
-const limpiarOriginal = limpiarVideo;
-limpiarVideo = function() {
-  limpiarOriginal();
-  marco.hidden = true;
-  marco.removeAttribute('src');
-};
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+padding:15px 5%;
+background:rgba(16,13,23,.96);
+position:sticky;
+top:0;
+z-index:100;
+backdrop-filter:blur(15px);
+}
 
-$('episodios').addEventListener('click', function(ev) {
-  const boton = ev.target.closest('button');
-  if (!boton) return;
-  const i = [...$('episodios').children].indexOf(boton);
-  const episodio = series[0].episodios[i];
-  if (episodio?.url.includes('drive.google.com/')) {
-    ev.stopPropagation();
-    limpiarVideo();
-    marco.src = episodio.url;
-    marco.hidden = false;
-    $('estado').textContent = episodio.nombre;
-  }
-}, true);
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+color:#f3a0bc;
+font-size:22px;
+font-weight:bold;
+}
 
-$('ficha').addEventListener('close', function() {
-  marco.hidden = true;
-  marco.removeAttribute('src');
-});
-  const nuevoDiseno = document.createElement('style');document.head.appendChild(nuevoDiseno);
-</script></body></html>const seccionPaises = document.createElement('section');
-seccionPaises.id = 'paises';
+nav{display:flex;gap:24px}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#f3a0bc}
 
-seccionPaises.innerHTML = `
-<h2>Explorá por país</h2>
-<div class="lista-paises">
-  <button data-pais="Tailandia">🇹🇭 Tailandia</button>
-  <button data-pais="Corea del Sur">🇰🇷 Corea del Sur</button>
-  <button data-pais="Japón">🇯🇵 Japón</button>
-  <button data-pais="Taiwán">🇹🇼 Taiwán</button>
-  <button data-pais="China">🇨🇳 China</button>
-  <button data-pais="Filipinas">🇵🇭 Filipinas</button>
+button{
+background:#9463d5;
+color:white;
+border:0;
+padding:13px 22px;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+transition:.25s;
+}
+
+button:hover{background:#ab80e5}
+
+.hero{
+position:relative;
+min-height:650px;
+padding:80px 6%;
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+justify-content:center;
+background-image:
+linear-gradient(0deg,#100d17 0%,transparent 35%),
+linear-gradient(90deg,#100d17 0%,rgba(16,13,23,.85) 30%,rgba(16,13,23,.05) 100%),
+url("be-loved.jpg");
+background-size:cover;
+background-position:center right;
+}
+
+.hero h1{
+font-size:clamp(38px,5vw,72px);
+letter-spacing:-2px;
+line-height:1.05;
+max-width:700px;
+margin:20px 0;
+text-shadow:0 4px 20px #000;
+}
+
+.hero p{
+color:#dfcde9;
+max-width:550px;
+line-height:1.6;
+}
+
+.tag{
+color:#f3a0bc;
+letter-spacing:3px;
+font-size:13px;
+font-weight:bold;
+}
+
+.serie-completa{
+color:#83d8a3;
+font-weight:bold;
+}
+
+.botones-banner{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:20px;
+}
+
+.ver-ahora{
+background:white;
+color:#14101e;
+font-weight:bold;
+font-size:18px;
+padding:15px 30px;
+}
+
+.ver-ahora:hover{background:#ddd}
+
+.mas-info{
+background:rgba(110,100,125,.65);
+font-weight:bold;
+font-size:18px;
+padding:15px 30px;
+}
+
+.indicador{
+position:absolute;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+width:28px;
+height:6px;
+background:#f3a0bc;
+border-radius:10px;
+}
+
+section{
+padding:30px 6%;
+scroll-margin-top:150px;
+}
+
+h2{color:#f3a0bc}
+
+input,select{
+background:#292135;
+color:white;
+border:1px solid #604b76;
+border-radius:8px;
+padding:14px;
+font-size:15px;
+margin:5px 0;
+}
+
+input{width:min(100%,450px)}
+
+.catalogo{
+display:flex;
+overflow-x:auto;
+gap:24px;
+padding:20px 8px 30px;
+}
+
+.serie{
+flex:0 0 210px;
+transition:transform .3s;
+}
+
+.serie:hover{transform:scale(1.05)}
+
+.portada{
+aspect-ratio:2/3;
+background-color:#35244e;
+background-size:cover;
+background-position:center;
+border-radius:12px;
+box-shadow:0 8px 24px #0006;
+cursor:pointer;
+}
+
+.serie h3{font-size:16px}
+.serie p{color:#bcaacb;font-size:14px}
+.serie button{width:100%}
+
+.lista-paises{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.lista-paises button{
+background:linear-gradient(135deg,#35244e,#60416e);
+min-height:90px;
+font-size:18px;
+font-weight:bold;
+border:1px solid #604b76;
+border-radius:12px;
+}
+
+.lista-paises button:hover{
+transform:scale(1.04);
+background:#9463d5;
+}
+
+dialog{
+background:#1c1627;
+color:white;
+border:1px solid #49365f;
+border-radius:15px;
+width:min(850px,94%);
+max-height:90vh;
+padding:24px;
+box-shadow:0 20px 80px #0009;
+}
+
+dialog::backdrop{background:#000c}
+
+.close{float:right}
+
+iframe{
+width:100%;
+aspect-ratio:16/9;
+border:0;
+border-radius:12px;
+background:black;
+}
+
+.episodios{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+gap:10px;
+margin:20px 0;
+}
+
+.episodios button{background:#39294e}
+.episodios button:hover{background:#9463d5}
+.episodios button.activo{background:#9463d5}
+
+.muted{color:#bcaacb}
+
+footer{
+padding:35px;
+text-align:center;
+background:#1c1627;
+color:#bcaacb;
+}
+
+@media(max-width:600px){
+header{justify-content:center;padding:12px;gap:12px}
+.brand{font-size:18px}
+nav{gap:18px}
+.hero{min-height:520px;padding:45px 6%}
+.hero h1{font-size:38px}
+.hero p{font-size:14px}
+.botones-banner button{font-size:14px;padding:12px 18px}
+.serie{flex-basis:150px}
+.lista-paises{grid-template-columns:repeat(2,1fr)}
+.lista-paises button{font-size:15px;min-height:75px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+
+<svg width="65" viewBox="0 0 120 95">
+<defs>
+<clipPath id="heart">
+<path d="M60 60 C22 36 50 21 60 39 C70 21 98 36 60 60Z"/>
+</clipPath>
+</defs>
+
+<circle cx="60" cy="45" r="29" fill="#9463d5"/>
+<ellipse cx="60" cy="45" rx="52" ry="14" transform="rotate(-30 60 45)" stroke="#f3a0bc" stroke-width="3" fill="none"/>
+
+<g clip-path="url(#heart)">
+<rect x="30" y="29" width="60" height="5.5" fill="#E40303"/>
+<rect x="30" y="34.4" width="60" height="5.5" fill="#FF8C00"/>
+<rect x="30" y="39.8" width="60" height="5.5" fill="#FFED00"/>
+<rect x="30" y="45.2" width="60" height="5.5" fill="#008026"/>
+<rect x="30" y="50.6" width="60" height="5.5" fill="#004DFF"/>
+<rect x="30" y="56" width="60" height="6" fill="#750787"/>
+</g>
+
+<path d="M101 8 L103 15 L110 17 L103 19 L101 26 L99 19 L92 17 L99 15Z" fill="white"/>
+</svg>
+
+<span>MY WORLD<br>BL Y +</span>
 </div>
-`;
 
-$('series').after(seccionPaises);
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#series">Series</a>
+<a href="#paises">Países</a>
+<a href="#estrenos">Estrenos</a>
+</nav>
 
-seccionPaises.querySelectorAll('button').forEach(boton => {
-  boton.onclick = () => {
-    $('buscar').value = '';
-    $('pais').value = boton.dataset.pais;
-    mostrarSeries();
-    $('series').scrollIntoView({behavior:'smooth'});
-  };
+<button onclick="document.getElementById('cuenta').showModal()">Iniciar sesión</button>
+</header>
+
+<div class="hero" id="inicio">
+
+<span class="tag">✦ MY WORLD BL Y + · DESTACADA</span>
+
+<h1>Be Loved in House: I Do</h1>
+
+<span class="serie-completa">✓ Serie completa</span>
+
+<p>2021 · Taiwán · Romance</p>
+
+<p>12 capítulos + especial · Subtítulos en español</p>
+
+<p>Una nueva regla en el trabajo prohíbe las relaciones amorosas, pero la convivencia entre dos compañeros empieza a cambiarlo todo.</p>
+
+<div class="botones-banner">
+<button class="ver-ahora" onclick="abrirSerie(series[0],true)">▶ Ver ahora</button>
+<button class="mas-info" onclick="abrirSerie(series[0])">ⓘ Más información</button>
+</div>
+
+<div class="indicador"></div>
+</div>
+
+<section id="series">
+
+<h2>Series completas</h2>
+
+<input id="buscar" placeholder="Buscar una serie..." aria-label="Buscar serie">
+
+<select id="pais" aria-label="País">
+<option value="">Todos los países</option>
+<option>Tailandia</option>
+<option>Corea del Sur</option>
+<option>Japón</option>
+<option>Taiwán</option>
+<option>China</option>
+<option>Filipinas</option>
+</select>
+
+<div id="catalogo" class="catalogo"></div>
+<p id="mensaje" class="muted"></p>
+
+</section>
+
+<section id="paises">
+
+<h2>Explorá por país</h2>
+
+<div class="lista-paises">
+<button onclick="filtrarPais('Tailandia')">🇹🇭 Tailandia</button>
+<button onclick="filtrarPais('Corea del Sur')">🇰🇷 Corea del Sur</button>
+<button onclick="filtrarPais('Japón')">🇯🇵 Japón</button>
+<button onclick="filtrarPais('Taiwán')">🇹🇼 Taiwán</button>
+<button onclick="filtrarPais('China')">🇨🇳 China</button>
+<button onclick="filtrarPais('Filipinas')">🇵🇭 Filipinas</button>
+</div>
+
+</section>
+
+<section id="estrenos">
+<h2>Próximos estrenos</h2>
+<p class="muted">Muy pronto, nuevas historias para disfrutar.</p>
+</section>
+
+<dialog id="cuenta">
+<h2>Tu cuenta gratuita</h2>
+<p>El registro de usuarios estará disponible próximamente.</p>
+<button onclick="document.getElementById('cuenta').close()">Cerrar</button>
+</dialog>
+
+<dialog id="ficha">
+
+<button class="close" onclick="document.getElementById('ficha').close()">Cerrar</button>
+
+<h2 id="titulo"></h2>
+<p id="detalle" class="muted"></p>
+<p id="descripcion"></p>
+
+<iframe id="reproductor" title="Reproductor de episodios" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+
+<p id="estado" class="muted" aria-live="polite"></p>
+
+<h3>Capítulos</h3>
+<div id="episodios" class="episodios"></div>
+
+</dialog>
+
+<footer>
+<strong>MY WORLD BL Y +</strong>
+<p>El amor no tiene fronteras.</p>
+<p>Tu universo de historias BL.</p>
+<p>© 2026 My World BL y +</p>
+</footer>
+
+<script>
+
+// Publicar únicamente contenido autorizado.
+
+const enlaces = [
+'https://drive.google.com/file/d/13rBP49_bKlmqTOLwHJY2_dc8q1X_z3vT/preview',
+'https://drive.google.com/file/d/1kJNOyl0TVtqS_5asKZyWaPOZrfDr1r1t/preview',
+'https://drive.google.com/file/d/1vN0bS8UtOmZqPAnQ3HGqbWkxvBI3--ax/preview',
+'https://drive.google.com/file/d/1F37K5AlfN28ZIzNVX0iAwuL7i37ENr-C/preview',
+'https://drive.google.com/file/d/1wAATt5WP0kMkcpzUCKIPRegIwk0D329w/preview',
+'https://drive.google.com/file/d/1mOFIUti7ix-rb4gT62MPSCr2ttBcrECh/preview',
+'https://drive.google.com/file/d/1Y3IyJRoXRb0PJ_gAOag6ptYUEK6V07fI/preview',
+'https://drive.google.com/file/d/1qq3XN8f-QJlRCA-_272Vf9u8DZnbHBms/preview',
+'https://drive.google.com/file/d/1OE-5t7upMcrDGF9n8cid5Z-VED8oZRt5/preview',
+'https://drive.google.com/file/d/1yZzhFX7TRlndI0MR3rTk2sk8EuePizQW/preview',
+'https://drive.google.com/file/d/1TCOKlNDPN_Otsmay65-br5ZlIReodqG7/preview',
+'https://drive.google.com/file/d/1p65_wWltNuMIap2hcUFvWgHNy3f9a1X1/preview',
+'https://drive.google.com/file/d/1XB0WXgWhBcvxu0iMaDSwR9m6QtRKIcbs/preview'
+];
+
+const series = [{
+nombre:'Be Loved in House: I Do',
+pais:'Taiwán',
+anio:2021,
+descripcion:'Una nueva regla en el trabajo prohíbe las relaciones amorosas, pero la convivencia entre dos compañeros empieza a cambiarlo todo.',
+portada:'be-loved.jpg',
+episodios:enlaces.map((url,i)=>({
+nombre:i===12?'Especial':'Capítulo '+(i+1),
+url:url
+}))
+}];
+
+const $ = id => document.getElementById(id);
+
+function mostrarSeries(){
+
+const texto = $('buscar').value.toLowerCase().trim();
+const pais = $('pais').value;
+
+const resultados = series.filter(s =>
+s.nombre.toLowerCase().includes(texto) &&
+(!pais || s.pais===pais)
+);
+
+$('catalogo').replaceChildren();
+
+for(const s of resultados){
+
+const tarjeta = document.createElement('article');
+tarjeta.className = 'serie';
+
+const portada = document.createElement('div');
+portada.className = 'portada';
+portada.style.backgroundImage = 'url('+JSON.stringify(s.portada)+')';
+portada.onclick = ()=>abrirSerie(s);
+
+const titulo = document.createElement('h3');
+titulo.textContent = s.nombre;
+
+const detalle = document.createElement('p');
+detalle.textContent = s.pais+' · '+s.anio+' · '+s.episodios.length+' episodios';
+
+const boton = document.createElement('button');
+boton.textContent = '▶ Ver serie';
+boton.onclick = ()=>abrirSerie(s);
+
+tarjeta.append(portada,titulo,detalle,boton);
+$('catalogo').append(tarjeta);
+
+}
+
+$('mensaje').textContent = resultados.length
+? ''
+: 'Todavía no hay series disponibles para esta búsqueda.';
+
+}
+
+function filtrarPais(pais){
+
+$('buscar').value = '';
+$('pais').value = pais;
+mostrarSeries();
+$('series').scrollIntoView({behavior:'smooth'});
+
+}
+
+function limpiarVideo(){
+
+$('reproductor').hidden = true;
+$('reproductor').removeAttribute('src');
+
+}
+
+function reproducir(e,boton){
+
+limpiarVideo();
+
+document.querySelectorAll('.episodios button').forEach(b=>{
+b.classList.remove('activo');
 });
 
-const estiloPaises = document.createElement('style');
-estiloPaises.textContent = `
-.lista-paises {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
+boton.classList.add('activo');
+
+if(!e.url){
+$('estado').textContent = 'Próximamente disponible.';
+return;
 }
 
-.lista-paises button {
-  background: linear-gradient(135deg,#35244e,#60416e);
-  min-height: 90px;
-  font-size: 18px;
-  font-weight: bold;
-  border: 1px solid #604b76;
-  border-radius: 12px;
-  transition: transform .25s, background .25s;
+$('reproductor').src = e.url;
+$('reproductor').hidden = false;
+$('estado').textContent = 'Reproduciendo: '+e.nombre;
+
 }
 
-.lista-paises button:hover {
-  transform: scale(1.04);
-  background: #9463d5;
+function abrirSerie(s,iniciar=false){
+
+limpiarVideo();
+
+$('titulo').textContent = s.nombre;
+$('detalle').textContent = s.pais+' · '+s.anio+' · '+s.episodios.length+' episodios';
+$('descripcion').textContent = s.descripcion;
+$('estado').textContent = 'Seleccioná un capítulo para comenzar.';
+$('episodios').replaceChildren();
+
+for(const e of s.episodios){
+
+const boton = document.createElement('button');
+boton.textContent = e.nombre;
+boton.onclick = ()=>reproducir(e,boton);
+$('episodios').append(boton);
+
 }
 
-section {
-  scroll-margin-top: 150px;
+if(!$('ficha').open){
+$('ficha').showModal();
 }
 
-@media(max-width:600px) {
-  .lista-paises {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .lista-paises button {
-    font-size: 15px;
-    min-height: 75px;
-  }
-}
-`;
-document.head.appendChild(estiloPaises);
-const banner = document.querySelector('.hero');
-const botonesBanner = banner.querySelectorAll('button');
-
-botonesBanner[0].textContent = '▶ Ver ahora';
-botonesBanner[0].className = 'ver-ahora';
-
-botonesBanner[0].onclick = () => {
-  abrirSerie(series[0]);
-  $('episodios').firstElementChild?.click();
-};
-
-botonesBanner[1].textContent = 'ⓘ Más información';
-botonesBanner[1].className = 'mas-info';
-botonesBanner[1].onclick = () => abrirSerie(series[0]);
-
-const grupoBotones = document.createElement('div');
-grupoBotones.className = 'botones-banner';
-grupoBotones.append(...botonesBanner);
-banner.append(grupoBotones);
-
-banner.querySelector('.tag').textContent =
-'✦ MY WORLD BL Y + · DESTACADA';
-
-const etiquetaCompleta = document.createElement('span');
-etiquetaCompleta.className = 'serie-completa';
-etiquetaCompleta.textContent = '✓ Serie completa';
-banner.querySelector('h1').after(etiquetaCompleta);
-
-const indicadorBanner = document.createElement('div');
-indicadorBanner.className = 'indicador-banner';
-banner.append(indicadorBanner);
-
-banner.style.backgroundImage =
-'linear-gradient(0deg,#100d17 0%,transparent 35%), linear-gradient(90deg,#100d17 0%,rgba(16,13,23,.85) 30%,rgba(16,13,23,.05) 100%), url("be-loved.jpg")';
-
-const estiloBanner = document.createElement('style');
-estiloBanner.textContent = `
-.hero {
-  position: relative;
-  min-height: 650px !important;
-  padding: 80px 6%;
+if(iniciar){
+$('episodios').firstElementChild?.click();
 }
 
-.hero h1 {
-  font-size: clamp(38px,5vw,72px);
-  letter-spacing: -2px;
-  line-height: 1.05;
 }
 
-.serie-completa {
-  color: #83d8a3;
-  font-size: 16px;
-  font-weight: bold;
-  margin: 10px 0;
-}
+$('ficha').addEventListener('close',limpiarVideo);
+$('buscar').addEventListener('input',mostrarSeries);
+$('pais').addEventListener('change',mostrarSeries);
 
-.botones-banner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 15px;
-}
+mostrarSeries();
 
-.ver-ahora {
-  background: white;
-  color: #14101e;
-  font-size: 18px;
-  padding: 15px 30px;
-  border-radius: 6px;
-}
-
-.ver-ahora:hover {
-  background: #dedede;
-}
-
-.mas-info {
-  background: rgba(110,100,125,.65);
-  color: white;
-  font-size: 18px;
-  padding: 15px 30px;
-  border-radius: 6px;
-}
-
-.mas-info:hover {
-  background: #60416e;
-}
-
-.indicador-banner {
-  position: absolute;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 6px;
-  background: #f3a0bc;
-  border-radius: 10px;
-}
-
-@media(max-width:600px) {
-  .hero {
-    min-height: 520px !important;
-    padding: 45px 6%;
-  }
-
-  .hero h1 {
-    font-size: 38px;
-  }
-
-  .botones-banner button {
-    font-size: 14px;
-    padding: 12px 18px;
-  }
-}
-`;
-document.head.appendChild(estiloBanner);
+</script>
+</body>
+</html>
