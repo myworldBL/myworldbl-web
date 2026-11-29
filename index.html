@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My World BL y +</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #14101e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 5%;
+  background: #1c1627;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f3a0bc;
+  font-size: 22px;
+  font-weight: bold;
+}
+nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+}
+nav a:hover { color: #f3a0bc; }
+button {
+  background: #9463d5;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+button:hover { background: #ab80e5; }
+.hero {
+  padding: 90px 6%;
+  background: linear-gradient(120deg,
+  #14101e, #35244e, #60416e);
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 58px);
+  max-width: 700px;
+  margin: 15px 0;
+}
+.hero p { color: #dfcde9; }
+.tag {
+  color: #f3a0bc;
+  letter-spacing: 3px;
+}
+section { padding: 30px 6%; }
+h2 { color: #f3a0bc; }
+input, select {
+  background: #292135;
+  color: white;
+  border: 1px solid #604b76;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 15px;
+  margin: 5px 0;
+}
+input { width: min(100%, 450px); }
+.catalogo {
+  display: grid;
+  grid-template-columns:
+  repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+.serie {
+  background: #251d32;
+  padding: 18px;
+  border-radius: 12px;
+}
+.portada {
+  aspect-ratio: 2/3;
+  background: linear-gradient(
+  145deg, #634578, #21182c);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #e3c9f7;
+  text-align: center;
+}
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #1c1627;
+  color: #bcaacb;
+}
+dialog {
+  background: #251d32;
+  color: white;
+  border: 1px solid #9463d5;
+  border-radius: 15px;
+  max-width: 90%;
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #000a;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="brand">
+<svg width="65" viewBox="0 0 120 95">
+<defs>
+<clipPath id="heart">
+<path d="M60 60 C22 36 50 21 60 39 C70 21 98 36 60 60Z"/>
+</clipPath>
+</defs>
+<circle cx="60" cy="45" r="29" fill="#9463d5"/>
+<ellipse cx="60" cy="45" rx="52" ry="14"
+transform="rotate(-30 60 45)"
+stroke="#f3a0bc" stroke-width="3" fill="none"/>
+<g clip-path="url(#heart)">
+<rect x="30" y="29" width="60" height="5.5" fill="#E40303"/>
+<rect x="30" y="34.4" width="60" height="5.5" fill="#FF8C00"/>
+<rect x="30" y="39.8" width="60" height="5.5" fill="#FFED00"/>
+<rect x="30" y="45.2" width="60" height="5.5" fill="#008026"/>
+<rect x="30" y="50.6" width="60" height="5.5" fill="#004DFF"/>
+<rect x="30" y="56" width="60" height="6" fill="#750787"/>
+</g>
+<path d="M101 8 L103 15 L110 17 L103 19 L101 26 L99 19 L92 17 L99 15Z" fill="white"/>
+</svg>
+<span>MY WORLD<br>BL Y +</span>
+</div>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#series">Series</a>
+<a href="#estrenos">Estrenos</a>
+</nav>
+<button onclick="document.getElementById('cuenta').showModal()">
+Iniciar sesión
+</button>
+</header>
+
+<div class="hero" id="inicio">
+<span class="tag">TU UNIVERSO BL</span>
+<h1>El amor no tiene fronteras.</h1>
+<p>Disfrutá tus historias favoritas subtituladas en español.</p>
+<button onclick="location.hash='series'">
+Explorar series
+</button>
+</div>
+
+<section id="series">
+<h2>Explorá nuestras series</h2>
+<input id="buscar" placeholder="Buscar una serie...">
+<select id="pais">
+<option value="">Todos los países</option>
+<option>Tailandia</option>
+<option>Corea del Sur</option>
+<option>Japón</option>
+<option>Taiwán</option>
+<option>China</option>
+<option>Filipinas</option>
+</select>
+<div id="catalogo" class="catalogo"></div>
+<p id="mensaje">Próximamente agregaremos nuestras series.</p>
+</section>
+
+<section id="estrenos">
+<h2>Últimos estrenos</h2>
+<p>Muy pronto, nuevas historias para disfrutar.</p>
+</section>
+
+<dialog id="cuenta">
+<h2>Tu cuenta gratuita</h2>
+<p>El registro de usuarios estará disponible próximamente.</p>
+<button onclick="document.getElementById('cuenta').close()">
+Cerrar
+</button>
+</dialog>
+
+<footer>
+<strong>MY WORLD BL Y +</strong>
+<p>Tu universo de historias BL.</p>
+<p>© 2026 My World BL y +</p>
+</footer>
+
+<script>
+const series = [];
+
+function mostrarSeries() {
+  const texto = document.getElementById("buscar").value.toLowerCase();
+  const pais = document.getElementById("pais").value;
+  const catalogo = document.getElementById("catalogo");
+  const resultados = series.filter(s =>
+    s.nombre.toLowerCase().includes(texto) &&
+    (!pais || s.pais === pais)
+  );
+  catalogo.replaceChildren();
+
+  resultados.forEach(s => {
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "serie";
+    const portada = document.createElement("div");
+    portada.className = "portada";
+    portada.textContent = s.nombre;
+    const titulo = document.createElement("h3");
+    titulo.textContent = s.nombre;
+    const detalle = document.createElement("p");
+    detalle.textContent = s.pais;
+    tarjeta.append(portada, titulo, detalle);
+    catalogo.append(tarjeta);
+  });
+
+  document.getElementById("mensaje").textContent =
+    resultados.length ? "" :
+    series.length ? "No se encontraron series." :
+    "Próximamente agregaremos nuestras series.";
+}
+document.getElementById("buscar").addEventListener("input", mostrarSeries);
+document.getElementById("pais").addEventListener("change", mostrarSeries);
+mostrarSeries();
+</script>
+
+</body>
+</html>
