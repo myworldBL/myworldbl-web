@@ -136,3 +136,118 @@ section {
 }
 `;
 document.head.appendChild(estiloPaises);
+const banner = document.querySelector('.hero');
+const botonesBanner = banner.querySelectorAll('button');
+
+botonesBanner[0].textContent = '▶ Ver ahora';
+botonesBanner[0].className = 'ver-ahora';
+
+botonesBanner[0].onclick = () => {
+  abrirSerie(series[0]);
+  $('episodios').firstElementChild?.click();
+};
+
+botonesBanner[1].textContent = 'ⓘ Más información';
+botonesBanner[1].className = 'mas-info';
+botonesBanner[1].onclick = () => abrirSerie(series[0]);
+
+const grupoBotones = document.createElement('div');
+grupoBotones.className = 'botones-banner';
+grupoBotones.append(...botonesBanner);
+banner.append(grupoBotones);
+
+banner.querySelector('.tag').textContent =
+'✦ MY WORLD BL Y + · DESTACADA';
+
+const etiquetaCompleta = document.createElement('span');
+etiquetaCompleta.className = 'serie-completa';
+etiquetaCompleta.textContent = '✓ Serie completa';
+banner.querySelector('h1').after(etiquetaCompleta);
+
+const indicadorBanner = document.createElement('div');
+indicadorBanner.className = 'indicador-banner';
+banner.append(indicadorBanner);
+
+banner.style.backgroundImage =
+'linear-gradient(0deg,#100d17 0%,transparent 35%), linear-gradient(90deg,#100d17 0%,rgba(16,13,23,.85) 30%,rgba(16,13,23,.05) 100%), url("be-loved.jpg")';
+
+const estiloBanner = document.createElement('style');
+estiloBanner.textContent = `
+.hero {
+  position: relative;
+  min-height: 650px !important;
+  padding: 80px 6%;
+}
+
+.hero h1 {
+  font-size: clamp(38px,5vw,72px);
+  letter-spacing: -2px;
+  line-height: 1.05;
+}
+
+.serie-completa {
+  color: #83d8a3;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.botones-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.ver-ahora {
+  background: white;
+  color: #14101e;
+  font-size: 18px;
+  padding: 15px 30px;
+  border-radius: 6px;
+}
+
+.ver-ahora:hover {
+  background: #dedede;
+}
+
+.mas-info {
+  background: rgba(110,100,125,.65);
+  color: white;
+  font-size: 18px;
+  padding: 15px 30px;
+  border-radius: 6px;
+}
+
+.mas-info:hover {
+  background: #60416e;
+}
+
+.indicador-banner {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 6px;
+  background: #f3a0bc;
+  border-radius: 10px;
+}
+
+@media(max-width:600px) {
+  .hero {
+    min-height: 520px !important;
+    padding: 45px 6%;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .botones-banner button {
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+}
+`;
+document.head.appendChild(estiloBanner);
