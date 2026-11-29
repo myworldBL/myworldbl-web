@@ -17,4 +17,38 @@ function mostrarSeries(){const texto=$('buscar').value.toLowerCase().trim(),pais
 function limpiarVideo(){video.pause();video.removeAttribute('src');video.replaceChildren();video.load();video.hidden=true}
 function abrirSerie(s){limpiarVideo();$('titulo').textContent=s.nombre;$('detalle').textContent=s.pais+' · '+s.anio;$('descripcion').textContent=s.descripcion;$('estado').textContent='Seleccioná un capítulo. Los videos todavía no están disponibles.';$('episodios').replaceChildren();for(const e of s.episodios){const b=document.createElement('button');b.textContent=e.nombre;b.onclick=()=>{limpiarVideo();if(!e.url){$('estado').textContent=e.nombre+' · Próximamente disponible.';return}video.src=e.url;if(e.subtitulos){const t=document.createElement('track');t.kind='subtitles';t.label='Español';t.srclang='es';t.src=e.subtitulos;t.default=true;video.append(t)}video.hidden=false;$('estado').textContent=e.nombre;video.load()};$('episodios').append(b)}$('ficha').showModal()}
 $('ficha').addEventListener('close',limpiarVideo);video.addEventListener('error',()=>{$('estado').textContent='No se pudo cargar el video.'});$('buscar').addEventListener('input',mostrarSeries);$('pais').addEventListener('change',mostrarSeries);mostrarSeries();
+series[0].episodios[0].url = 'https://drive.google.com/file/d/13rBP49_bKlmqTOLwHJY2_dc8q1X_z3vT/preview';
+  const marco = document.createElement('iframe');
+marco.style.width = '100%';
+marco.style.aspectRatio = '16/9';
+marco.style.border = '0';
+marco.allowFullscreen = true;
+marco.hidden = true;
+video.after(marco);
+
+const limpiarOriginal = limpiarVideo;
+limpiarVideo = function() {
+  limpiarOriginal();
+  marco.hidden = true;
+  marco.removeAttribute('src');
+};
+
+$('episodios').addEventListener('click', function(ev) {
+  const boton = ev.target.closest('button');
+  if (!boton) return;
+  const i = [...$('episodios').children].indexOf(boton);
+  const episodio = series[0].episodios[i];
+  if (episodio?.url.includes('drive.google.com/')) {
+    ev.stopPropagation();
+    limpiarVideo();
+    marco.src = episodio.url;
+    marco.hidden = false;
+    $('estado').textContent = episodio.nombre;
+  }
+}, true);
+
+$('ficha').addEventListener('close', function() {
+  marco.hidden = true;
+  marco.removeAttribute('src');
+});
 </script></body></html>
