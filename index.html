@@ -19,6 +19,11 @@ function abrirSerie(s){limpiarVideo();$('titulo').textContent=s.nombre;$('detall
 $('ficha').addEventListener('close',limpiarVideo);video.addEventListener('error',()=>{$('estado').textContent='No se pudo cargar el video.'});$('buscar').addEventListener('input',mostrarSeries);$('pais').addEventListener('change',mostrarSeries);mostrarSeries();
 series[0].portada = 'be-loved.jpg';
 mostrarSeries();
+  document.querySelector('.hero').style.backgroundImage =
+'linear-gradient(90deg, #14101e 0%, rgba(20,16,30,0.95) 30%, rgba(20,16,30,0.15) 100%), url("be-loved.jpg")';
+
+document.querySelector('.hero').style.backgroundPosition = 'center right';
+document.querySelector('.hero').style.minHeight = '450px';
   series[0].episodios[0].url = 'https://drive.google.com/file/d/13rBP49_bKlmqTOLwHJY2_dc8q1X_z3vT/preview';
   const marco = document.createElement('iframe');
 marco.style.width = '100%';
