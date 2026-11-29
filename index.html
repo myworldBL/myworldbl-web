@@ -71,4 +71,68 @@ $('ficha').addEventListener('close', function() {
   marco.removeAttribute('src');
 });
   const nuevoDiseno = document.createElement('style');document.head.appendChild(nuevoDiseno);
-</script></body></html>
+</script></body></html>const seccionPaises = document.createElement('section');
+seccionPaises.id = 'paises';
+
+seccionPaises.innerHTML = `
+<h2>Explorá por país</h2>
+<div class="lista-paises">
+  <button data-pais="Tailandia">🇹🇭 Tailandia</button>
+  <button data-pais="Corea del Sur">🇰🇷 Corea del Sur</button>
+  <button data-pais="Japón">🇯🇵 Japón</button>
+  <button data-pais="Taiwán">🇹🇼 Taiwán</button>
+  <button data-pais="China">🇨🇳 China</button>
+  <button data-pais="Filipinas">🇵🇭 Filipinas</button>
+</div>
+`;
+
+$('series').after(seccionPaises);
+
+seccionPaises.querySelectorAll('button').forEach(boton => {
+  boton.onclick = () => {
+    $('buscar').value = '';
+    $('pais').value = boton.dataset.pais;
+    mostrarSeries();
+    $('series').scrollIntoView({behavior:'smooth'});
+  };
+});
+
+const estiloPaises = document.createElement('style');
+estiloPaises.textContent = `
+.lista-paises {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.lista-paises button {
+  background: linear-gradient(135deg,#35244e,#60416e);
+  min-height: 90px;
+  font-size: 18px;
+  font-weight: bold;
+  border: 1px solid #604b76;
+  border-radius: 12px;
+  transition: transform .25s, background .25s;
+}
+
+.lista-paises button:hover {
+  transform: scale(1.04);
+  background: #9463d5;
+}
+
+section {
+  scroll-margin-top: 150px;
+}
+
+@media(max-width:600px) {
+  .lista-paises {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .lista-paises button {
+    font-size: 15px;
+    min-height: 75px;
+  }
+}
+`;
+document.head.appendChild(estiloPaises);
